@@ -268,8 +268,8 @@ try:
             if not services_loaded:
                 print("Services page timed out, logging out and retrying...")
                 logout_success = logout_and_retry(driver)
-                # Only continue with the same driver, don't increment retry counter
-                # We want to try again with the same session, not reinitialize
+                # Count this as a retry attempt to avoid infinite loop on repeated timeouts
+                current_retry += 1
                 continue
                 
             human_delay()
@@ -284,7 +284,8 @@ try:
             if not booking_loaded:
                 print("Booking page 1151 timed out, logging out and retrying...")
                 logout_success = logout_and_retry(driver)
-                # Only continue with the same driver, don't increment retry counter
+                # Count this as a retry attempt to avoid infinite loop on repeated timeouts
+                current_retry += 1
                 continue
                 
             human_delay()
@@ -303,7 +304,8 @@ try:
                 if not booking2_loaded:
                     print("Booking page 1258 timed out, logging out and retrying...")
                     logout_success = logout_and_retry(driver)
-                    # Only continue with the same driver, don't increment retry counter
+                    # Count this as a retry attempt to avoid infinite loop on repeated timeouts
+                    current_retry += 1
                     continue
                     
                 human_delay()
