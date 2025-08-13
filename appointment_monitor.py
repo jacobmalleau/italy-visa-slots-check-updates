@@ -47,7 +47,7 @@ def send_telegram_message(bot_token, chat_id, message):
     }
     
     try:
-        response = requests.post(url, data=payload)
+        response = requests.post(url, data=payload, timeout=10)
         if response.status_code == 200:
             print(f"Message sent successfully to Telegram at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
             return True
@@ -101,7 +101,15 @@ def run_appointment_check():
             process = subprocess.Popen(['python3', 'login.py'], 
                                       stdout=f, 
                                       stderr=subprocess.STDOUT)
-            process.wait()
+            try:
+                process.wait(timeout=600)
+            except subprocess.TimeoutExpired:
+                print("login.py timed out, terminating process...")
+                process.kill()
+                try:
+                    process.wait(timeout=5)
+                except Exception:
+                    pass
         
         print(f"Appointment check completed with exit code {process.returncode}")
         return log_file
